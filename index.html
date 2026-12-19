@@ -6,21 +6,22 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><div class="brand"><div class="logo">ح</div><div><h1>حاسبتي</h1><p>جدول حسابات سريع وبسيط</p></div></div><div class="top-actions"><a class="ghost nav-link" href="page-2.html">الانتقال للصفحة الثانية ←</a><button class="ghost" id="clearBtn">مسح الكل</button><button class="primary" id="addBtn">＋ إضافة صف</button></div></header>
+<header class="topbar"><div class="brand"><div class="logo">ح</div><div><h1>حاسبتي</h1><p>جدول حسابات سريع وبسيط</p></div></div><div class="top-actions"><button class="ghost" id="insertPageBtn">＋ صفحة قبل دي</button><button class="ghost" id="clearBtn">مسح الكل</button><button class="primary" id="addBtn">＋ إضافة صف</button></div></header>
 <main class="wrap">
-<section class="intro"><div><span class="eyebrow">الصفحة الأولى</span><h2>رتّب حساباتك في مكان واحد.</h2><p>اكتب العدد والسعر، والإجمالي هيتحسب تلقائيًا. استخدم Enter للتنقل بسرعة.</p></div><div class="shortcut"><kbd>Enter ↵</kbd><span>للتنقل بين الخانات</span></div></section>
+<nav class="page-nav" id="pageNav" aria-label="التنقل بين الصفحات"></nav>
+<section class="intro"><div><span class="eyebrow" id="pageLabel">الصفحة الأولى</span><h2>رتّب حساباتك في مكان واحد.</h2><p>اكتب العدد والسعر، والإجمالي هيتحسب تلقائيًا. استخدم Enter للتنقل بسرعة.</p></div><div class="shortcut"><kbd>Enter ↵</kbd><span>للتنقل بين الخانات</span></div></section>
 <section class="summary">
 <div class="stat"><span>عدد الصفوف</span><strong id="rowCount">0</strong></div>
 <div class="stat"><span>إجمالي الكل</span><strong id="allTotal">٠٫٠٠</strong></div>
 <div class="stat accent"><span>إجمالي المحدد</span><strong id="selectedTotal">٠٫٠٠</strong></div>
 </section>
 <section class="panel">
-<div class="panel-head"><div><h3>جدول الحسابات</h3><p>علّم على الصفوف اللي عايز تجمعها</p></div><div class="table-actions"><button class="ghost small" id="selectAllBtn">تحديد الكل</button><button class="ghost small" id="clearSelectionBtn">إلغاء التحديد</button></div></div>
-<div class="table-scroll"><table><thead><tr><th class="check-col"><input id="selectAll" type="checkbox" aria-label="تحديد كل الصفوف"></th><th>#</th><th>العدد</th><th>السعر</th><th>الإجمالي</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="panel-head"><div><h3>جدول الحسابات</h3><p>علّم على الصفوف اللي عايز تجمعها. واستخدم العلامة الحمراء لتمييز أي حساب.</p></div><div class="table-actions"><button class="ghost small" id="selectAllBtn">تحديد الكل</button><button class="ghost small" id="clearSelectionBtn">إلغاء التحديد</button></div></div>
+<div class="table-scroll"><table><thead><tr><th class="check-col"><input id="selectAll" type="checkbox" aria-label="تحديد كل الصفوف"></th><th>#</th><th>العدد</th><th>السعر</th><th>الإجمالي</th><th>تمييز</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="emptyState" class="empty" hidden><div class="empty-icon">＋</div><strong>لسه مفيش صفوف</strong><span>اضغط «إضافة صف» وابدأ الحساب.</span><button class="primary" id="emptyAdd">إضافة أول صف</button></div>
 <div class="panel-foot"><span id="saveState">بيتم الحفظ تلقائيًا على جهازك</span><button class="add-inline" id="addInline">＋ أضف صف جديد</button></div>
 </section>
-<footer>بياناتك محفوظة تلقائيًا على نفس المتصفح والجهاز.</footer>
+<footer>كل صفحة ليها حساباتها وإجمالياتها المستقلة، وبياناتك محفوظة على نفس المتصفح والجهاز.</footer>
 </main>
 <script src="app.js"></script>
 </body></html>
