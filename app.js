@@ -30,7 +30,7 @@ function selectAll(on){rows.forEach(r=>r.selected=on);render();save()}
 $('addBtn').onclick=$('addInline').onclick=$('emptyAdd').onclick=()=>addRow();
 $('selectAll').onchange=e=>selectAll(e.target.checked);$('selectAllBtn').onclick=()=>selectAll(true);$('clearSelectionBtn').onclick=()=>selectAll(false);
 $('clearBtn').onclick=()=>{if(!rows.length)return;if(confirm('متأكد إنك عايز تمسح كل الصفوف في الصفحة دي؟')){rows=[];serial=0;render();save()}};
-$('insertPageBtn').onclick=()=>{const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);pages.splice(index(),0,{id,title:'الصفحة'});savePages();location.href='index.html?sheet='+encodeURIComponent(id)};
+function createPageAt(position){const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);pages.splice(position,0,{id,title:'الصفحة'});savePages();location.href='index.html?sheet='+encodeURIComponent(id)}\n$('insertPageBtn').onclick=()=>createPageAt(index());$('addPageAfterBtn').onclick=()=>createPageAt(index()+1);
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))rows=saved.filter(r=>r&&typeof r==='object').map((r,i)=>({id:Number(r.id)||i+1,qty:String(r.qty??''),price:String(r.price??''),selected:!!r.selected,red:!!r.red}));serial=Math.max(0,...rows.map(r=>r.id))}catch{rows=[]}
 if(!rows.length)rows.push({id:++serial,qty:'',price:'',selected:false,red:false});render();
 })();
