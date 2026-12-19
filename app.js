@@ -26,6 +26,18 @@ const tdRed=document.createElement('td'),red=document.createElement('button');re
 const tdDel=document.createElement('td'),del=document.createElement('button');del.className='delete';del.type='button';del.textContent='×';del.title='حذف الصف';del.setAttribute('aria-label','حذف الصف '+(i+1));del.onclick=()=>{rows=rows.filter(x=>x.id!==r.id);render();save()};tdDel.append(del);tr.append(td0,td1,tdQty,tdPrice,tdTotal,tdRed,tdDel);body.append(tr)});
 $('selectAll').checked=rows.length>0&&rows.every(r=>r.selected);$('selectAll').indeterminate=rows.some(r=>r.selected)&&!rows.every(r=>r.selected);updateSummary()}
 function updateSummary(){$('rowCount').textContent=fmt(rows.length).replace(/٫٠٠$/,'');$('allTotal').textContent=fmt(rows.reduce((s,r)=>s+total(r),0));$('selectedTotal').textContent=fmt(rows.filter(r=>r.selected).reduce((s,r)=>s+total(r),0))}
+function calculateAllPages(){
+ let grandTotal=0;
+ pages.forEach(page=>{
+  let pageRows=[];
+  if(page.id===currentId){pageRows=rows}
+  else{try{const saved=JSON.parse(localStorage.getItem(storageKey(page.id))||'[]');if(Array.isArray(saved))pageRows=saved}catch{}}
+  grandTotal+=pageRows.reduce((sum,row)=>sum+total(row),0);
+ });
+ $('allPagesTotal').textContent=fmt(grandTotal);
+ $('allPagesTotal').setAttribute('aria-label','إجمالي كل الصفحات '+fmt(grandTotal));
+}
+$('allPagesTotalBtn').onclick=calculateAllPages;
 function selectAll(on){rows.forEach(r=>r.selected=on);render();save()}
 $('addBtn').onclick=$('addInline').onclick=$('emptyAdd').onclick=()=>addRow();
 $('selectAll').onchange=e=>selectAll(e.target.checked);$('selectAllBtn').onclick=()=>selectAll(true);$('clearSelectionBtn').onclick=()=>selectAll(false);
